@@ -4,6 +4,13 @@ import { strapiOrigin } from '@/config/environment';
 import { archiveMediaOrigin, canvaOrigin, youtubeEmbedOrigin } from '@/domain/links';
 
 export function proxy(request: NextRequest) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return new NextResponse(null, { status: 405, headers: { Allow: 'GET, HEAD', 'Cache-Control': 'no-store' } });
+  }
+  if (request.nextUrl.search.length > 2048 || request.nextUrl.pathname.length > 4096) {
+    return new NextResponse(null, { status: 414, headers: { 'Cache-Control': 'no-store' } });
+  }
+
   const nonce = randomBytes(16).toString('base64');
   const development = process.env.NODE_ENV === 'development';
   const media = [archiveMediaOrigin, strapiOrigin()].filter(Boolean).join(' ');

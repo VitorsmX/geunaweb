@@ -12,7 +12,7 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
-    "security:scan": "opengrep scan --no-git-ignore --config security/opengrep.yml --error src cms/config cms/src cms/scripts"
+    "security:scan": "opengrep scan --no-git-ignore --config security/opengrep.yml --error src cms/config cms/lib cms/src cms/scripts"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^6.0.0",

@@ -11,6 +11,6 @@
     "rootDir": ".",
     "outDir": "dist"
   },
-  "include": ["config/**/*.js", "lib/**/*.js", "src/api/**/*.js", "src/**/*.json"],
+  "include": ["config/**/*.js", "lib/**/*.js", "src/**/*.js", "src/**/*.json"],
   "exclude": ["node_modules", "dist", "build", "src/admin"]
 }

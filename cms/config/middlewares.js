@@ -2,8 +2,8 @@
 
 const maxFileSize = 40 * 1024 * 1024;
 
-module.exports = [
-  'strapi::logger',
+module.exports = ({ env }) => [
+  'global::request-logger',
   'strapi::errors',
   {
     name: 'strapi::security',
@@ -20,6 +20,14 @@ module.exports = [
     },
   },
   { name: 'strapi::cors', config: { origin: [], credentials: false } },
+  {
+    name: 'global::request-protection',
+    config: {
+      publicUrl: env('PUBLIC_URL', 'http://127.0.0.1:1337'),
+      trustProxy: env.bool('TRUST_PROXY', false),
+      trustedProxyCidrs: env.array('TRUSTED_PROXY_CIDRS', []),
+    },
+  },
   'strapi::query',
   {
     name: 'strapi::body',
@@ -30,6 +38,7 @@ module.exports = [
       formidable: { maxFileSize, maxTotalFileSize: 2 * maxFileSize, maxFiles: 10 },
     },
   },
+  'global::account-protection',
   'strapi::session',
   'strapi::favicon',
   'strapi::public',
