@@ -1,0 +1,61 @@
+{
+  "kind": "collectionType",
+  "collectionName": "geu_pages",
+  "info": {
+    "singularName": "institutional-page",
+    "pluralName": "institutional-pages",
+    "displayName": "Página institucional"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "maxLength": 160,
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true,
+      "maxLength": 160
+    },
+    "description": {
+      "type": "text",
+      "maxLength": 4000
+    },
+    "body": {
+      "type": "richtext"
+    },
+    "cover": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "coverPath": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "author": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "editorialDate": {
+      "type": "datetime"
+    },
+    "tags": {
+      "type": "json"
+    },
+    "seoTitle": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "seoDescription": {
+      "type": "text",
+      "maxLength": 230
+    }
+  }
+}

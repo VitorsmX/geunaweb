@@ -1,0 +1,18 @@
+{
+  "collectionName": "geu_youtube_videos",
+  "info": {
+    "displayName": "Vídeo do YouTube"
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "maxLength": 140,
+      "required": true
+    },
+    "url": {
+      "type": "string",
+      "maxLength": 1024,
+      "required": true
+    }
+  }
+}

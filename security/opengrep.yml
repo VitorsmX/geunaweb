@@ -1,0 +1,19 @@
+rules:
+  - id: geu.editorial-no-raw-html
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: Renderize o conteúdo editorial como Markdown sem HTML ativo.
+    pattern-regex: '\bdangerouslySetInnerHTML\s*='
+  - id: geu.editorial-no-runtime-compilation
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: Conteúdo editorial não deve executar JavaScript na aplicação pública.
+    pattern-either:
+      - pattern: bundleMDX(...)
+      - pattern: eval(...)
+      - pattern: new Function(...)
+  - id: geu.server-token-only
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: Tokens do CMS devem permanecer exclusivamente no servidor.
+    pattern-regex: '\bNEXT_PUBLIC_[A-Z0-9_]*(?:TOKEN|SECRET|PASSWORD)\b'

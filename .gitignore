@@ -1,7 +1,7 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/node_modules
+node_modules/
 /.pnp
 .pnp.js
 
@@ -25,6 +25,9 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files
+.env
+.env.*
+!.env.example
 .env*.local
 
 # vercel
@@ -33,3 +36,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Strapi local state
+/cms/.cache/
+/cms/.strapi/
+/cms/.tmp/
+/cms/build/
+/cms/dist/
+/cms/types/generated/
+/cms/public/uploads/*
+!/cms/public/uploads/.gitkeep
+.hallmark/

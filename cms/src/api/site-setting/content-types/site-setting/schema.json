@@ -1,0 +1,68 @@
+{
+  "kind": "singleType",
+  "collectionName": "geu_site_settings",
+  "info": {
+    "singularName": "site-setting",
+    "pluralName": "site-settings",
+    "displayName": "Identidade e página inicial"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "heroTitle": {
+      "type": "string",
+      "maxLength": 30,
+      "required": true
+    },
+    "heroLead": {
+      "type": "string",
+      "maxLength": 32,
+      "required": true
+    },
+    "heroIntro": {
+      "type": "text",
+      "maxLength": 240,
+      "required": true
+    },
+    "heroImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "heroImageAlt": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "heroCaption": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "palette": {
+      "type": "enumeration",
+      "enum": [
+        "lavanda",
+        "mata",
+        "oceano"
+      ],
+      "default": "lavanda",
+      "required": true
+    },
+    "instagramUrl": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "contactUrl": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "navigation": {
+      "type": "component",
+      "component": "site.navigation-link",
+      "repeatable": true,
+      "max": 7
+    }
+  }
+}

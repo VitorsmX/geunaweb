@@ -1,0 +1,25 @@
+{
+  "collectionName": "geu_archive_files",
+  "info": {
+    "displayName": "Mídia importada do acervo"
+  },
+  "attributes": {
+    "url": {
+      "type": "string",
+      "maxLength": 1024,
+      "required": true
+    },
+    "kind": {
+      "type": "enumeration",
+      "enum": [
+        "image",
+        "video"
+      ],
+      "required": true
+    },
+    "alternativeText": {
+      "type": "string",
+      "maxLength": 160
+    }
+  }
+}

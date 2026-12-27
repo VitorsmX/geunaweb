@@ -1,0 +1,43 @@
+{
+  "collectionName": "geu_book_details",
+  "info": {
+    "displayName": "Ficha do livro"
+  },
+  "attributes": {
+    "authorName": {
+      "type": "string",
+      "maxLength": 140
+    },
+    "spiritName": {
+      "type": "string",
+      "maxLength": 140
+    },
+    "editionYear": {
+      "type": "string",
+      "maxLength": 30
+    },
+    "pages": {
+      "type": "string",
+      "maxLength": 30
+    },
+    "synopsis": {
+      "type": "text"
+    },
+    "requestUrl": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "purchaseUrl": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "pdfUrl": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "available": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}
