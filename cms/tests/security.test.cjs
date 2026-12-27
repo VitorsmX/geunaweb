@@ -47,6 +47,27 @@ test('only trusted proxies supply client identity, with IPv6 accounting by subne
   assert.throws(() => clientAddressResolver(true, []));
 });
 
+test('the Railway public domain uses its client IP and the private hostname discards it', () => {
+  const host = 'cms.example.invalid';
+  const resolver = clientAddressResolver(false, [], host);
+  const edgeHeaders = {
+    host,
+    'x-railway-request-id': 'example-request',
+    'x-forwarded-proto': 'https',
+    'x-forwarded-for': '203.0.113.2',
+    'x-real-ip': '203.0.113.3',
+  };
+  const viaEdge = { socket: { remoteAddress: '192.0.2.8' }, headers: { ...edgeHeaders } };
+  assert.equal(resolver(viaEdge), '203.0.113.3');
+  assert.equal(viaEdge.headers['x-forwarded-proto'], 'https');
+  assert.equal(viaEdge.headers['x-forwarded-for'], '203.0.113.3');
+
+  const privateRequest = { socket: { remoteAddress: '192.0.2.9' }, headers: { ...edgeHeaders, host: 'cms.railway.internal' } };
+  assert.equal(resolver(privateRequest), '192.0.2.9');
+  assert.equal(privateRequest.headers['x-forwarded-for'], undefined);
+  assert.equal(privateRequest.headers['x-forwarded-proto'], undefined);
+});
+
 test('CMS traffic is classified and browser write requests require the configured origin', () => {
   const origin = 'https://cms.example.invalid';
   assert.equal(requestPolicy('POST', '/admin/login', '/admin', false, false), 'auth');

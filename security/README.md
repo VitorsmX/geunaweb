@@ -33,6 +33,8 @@ O CMS verifica a origem nas operações de escrita contra CSRF, restringe o proc
 
 `TRUST_PROXY=true` requer `TRUSTED_PROXY_CIDRS` com as redes dos proxies que realmente se conectam ao CMS, separadas por vírgulas. O ingress deve acrescentar o endereço do par ao `X-Forwarded-For` e definir `X-Forwarded-Proto` conforme a conexão. Restrinja o acesso direto ao serviço quando houver um ingresso dedicado. Cabeçalhos de encaminhamento de conexões fora dessas redes são descartados. No frontend, configure eventual limite de tráfego no [Firewall da Vercel](https://vercel.com/docs/vercel-firewall/vercel-waf/custom-rules), filtrado por rotas de documentos e pelo IP da plataforma. Confira a [franquia do plano](https://vercel.com/docs/vercel-firewall/vercel-waf/usage-and-pricing) antes de ativar a regra.
 
+Na Railway, use `TRUST_RAILWAY_EDGE=true` em um ambiente isolado com o Strapi e seu PostgreSQL, com acesso público ao CMS só pelo domínio HTTPS da Railway. Configure `PUBLIC_URL` com esse domínio. O limite usa `X-Real-IP`, que a borda substitui em cada requisição pública. As conexões internas podem enviar seus próprios cabeçalhos. Mantenha serviços de terceiros fora desse ambiente e o CMS sem proxy TCP público. [Contrato dos cabeçalhos da Railway](https://station.railway.com/questions/asp-net-core-trusted-ingress-boundary-an-ea6cad35).
+
 ## Conferência
 
 Execute `npm test` dentro de `cms/` para conferir a cifragem, a rotação de chaves, a identidade de rede, a política de origem e os limites. Na raiz, execute `npm run security:scan` com o OpenGrep. Revise as dependências do CMS separadamente com `npm audit --omit=dev`.

@@ -13,17 +13,21 @@ function address(value) {
   }
 }
 
-function clientAddressResolver(trustProxy, cidrs) {
+function clientAddressResolver(trustProxy, cidrs, railwayHost) {
   if (trustProxy && !cidrs.length) throw new Error('TRUST_PROXY requer TRUSTED_PROXY_CIDRS com as redes do proxy.');
   const networks = trustProxy ? cidrs.map((cidr) => ipaddr.parseCIDR(cidr)) : [];
   const trusted = (ip) => ip && networks.some(([network, bits]) => ip.kind() === network.kind() && ip.match(network, bits));
 
   return (request) => {
     const peer = address(request.socket.remoteAddress);
-    const canForward = trusted(peer);
-    let client = peer;
-    let protocol;
-    if (canForward) {
+    // This mode relies on an isolated Railway environment and HTTPS edge-only ingress.
+    const railwayClient = railwayHost && request.headers.host === railwayHost &&
+      request.headers['x-forwarded-proto'] === 'https' && request.headers['x-railway-request-id'] &&
+      address(request.headers['x-real-ip']);
+    const canForward = Boolean(railwayClient) || trusted(peer);
+    let client = railwayClient || peer;
+    let protocol = railwayClient ? 'https' : undefined;
+    if (canForward && !railwayClient) {
       const source = request.headers['x-forwarded-for'];
       const chain = typeof source === 'string' && source.length <= 512 ? source.split(',').map(address) : [];
       if (chain.length <= 12 && chain.every(Boolean)) {

@@ -5,8 +5,12 @@ const { allowsWriteOrigin, isEditorialRead, isUnder, requestPolicy } = require('
 const { reply, throttle, trafficLimits } = require('../../lib/security/traffic-limits');
 
 module.exports = (config, { strapi }) => {
-  const clientAddress = clientAddressResolver(config.trustProxy, config.trustedProxyCidrs);
-  const publicOrigin = new URL(config.publicUrl).origin;
+  const publicUrl = new URL(config.publicUrl);
+  if (config.trustRailwayEdge && (publicUrl.protocol !== 'https:' || publicUrl.host !== config.railwayPublicDomain || config.railwayTcpDomain)) {
+    throw new Error('TRUST_RAILWAY_EDGE requer acesso público pelo domínio HTTPS do serviço Railway, sem proxy TCP.');
+  }
+  const railwayHost = config.trustRailwayEdge ? publicUrl.host : undefined;
+  const clientAddress = clientAddressResolver(config.trustProxy, config.trustedProxyCidrs, railwayHost);
   const adminPath = strapi.config.get('admin.path', '/admin').replace(/\/$/, '').toLowerCase();
   let uploads = 0;
 
@@ -32,7 +36,7 @@ module.exports = (config, { strapi }) => {
       fetchSite: ctx.get('Sec-Fetch-Site'),
       hasCookie: Boolean(ctx.get('Cookie')),
       referrer: ctx.get('Referer'),
-    }, publicOrigin)) return reply(ctx, 403, 'Origem da requisição não permitida.');
+    }, publicUrl.origin)) return reply(ctx, 403, 'Origem da requisição não permitida.');
 
     if (multipart && !isUnder(path, '/upload') && !isUnder(path, '/api/upload')) {
       return reply(ctx, 415, 'Envie arquivos pela Biblioteca de Mídia.');
